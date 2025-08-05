@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ถึงแฟนที่รัก 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Tahoma', sans-serif;
+      background-color: #fff0f5;
+      overflow: hidden;
+    }
+
+    /* พื้นหลังหัวใจตก */
+    #background-effect {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .falling-heart {
+      position: absolute;
+      top: -50px;
+      font-size: 30px;
+      animation: fall linear infinite;
+      color: #ff1493;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+
+    /* เนื้อหาหลัก */
+    .content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .heart {
+      font-size: 5em;
+      animation: heartbeat 1s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    h1 {
+      color: #e75480;
+      font-size: 3em;
+    }
+
+    p {
+      font-size: 1.5em;
+      color: #333;
+      margin-top: 20px;
+    }
+
+    button {
+      background-color: #ff69b4;
+      color: white;
+      padding: 15px 30px;
+      font-size: 1em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 30px;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 1.3em;
+      color: #d63384;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- พื้นหลังหัวใจตก -->
+  <div id="background-effect"></div>
+
+  <!-- เนื้อหา -->
+  <div class="content">
+    <div class="heart">❤️</div>
+    <h1>ถึงเธอ</h1>
+    <p>เค้ารักเธอที่สุดในโลกเลยนะ</p>
+    <p>อยู่ด้วยกันแบบนี้ไปนานๆ นะ</p>
+    <button onclick="showMessage()">ลองกดดูดิิิ 💌</button>
+    <div id="message"></div>
+  </div>
+
+  <!-- สคริปต์ -->
+  <script>
+    function showMessage() {
+      document.getElementById('message').innerText = "รักแฟนที่สุดในโลกเลยยยย 💖";
+    }
+
+    // สร้างหัวใจตกลงมาใน background-effect
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('falling-heart');
+      heart.innerText = '💗';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      document.getElementById('background-effect').appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }, 250);
+  </script>
+
+</body>
+</html>
